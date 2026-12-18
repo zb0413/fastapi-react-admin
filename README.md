@@ -156,6 +156,14 @@ Switch with `DATABASE_TYPE` in `.env` — same code, same migration chain, seed 
 You need Node ≥ 22.13, Python ≥ 3.11, [uv](https://docs.astral.sh/uv/) and Docker.
 
 ```bash
+npm run start   # one command: deps + docker compose + db init + web + api
+```
+
+It creates `.env.dev` (gitignored) from `.env.dev.example`, installs missing dependencies, starts PostgreSQL / Redis via `docker-compose.dev.yml`, initializes the database on first run, then starts web + api. Taken ports are replaced with the next free ones and written back to `.env.dev`; the CORS allowlist and frontend API base follow the selected ports. The admin password is generated once, saved in `.env.dev` and printed in the terminal together with the URLs. OAuth2 callback URLs and the desktop dev script still hardcode 8888 and are not changed by this path.
+
+For the manual steps (and SQL Server / MySQL, S3, captcha settings, tests), see below or [CONTRIBUTING.md](./CONTRIBUTING.md#本地开发) (Chinese; the commands are language-independent):
+
+```bash
 docker compose -f docker-compose.dev.yml up -d          # PostgreSQL + Redis
 pnpm install:all                                        # frontend + backend dependencies
 cp apps/api/backend/.env.example apps/api/backend/.env  # defaults match the containers above
@@ -163,7 +171,7 @@ pnpm db:init                                            # create tables + seed d
 pnpm dev                                                # open http://127.0.0.1:8888
 ```
 
-Sign in as `admin` with the password you set during `pnpm db:init`. Switching to SQL Server / MySQL, S3, skipping the captcha and running tests are covered in [CONTRIBUTING.md](./CONTRIBUTING.md#本地开发) (Chinese; the commands are language-independent).
+Sign in as `admin` with the password printed by `npm run start` (or the one you set during `pnpm db:init`).
 
 ## Quality
 

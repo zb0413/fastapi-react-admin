@@ -139,16 +139,18 @@ export default defineConfig({
       chunkStrategy: "none",
     }),
   ],
-  // 端口固定在 8888。`strictPort` 是关键：不写它 Vite 会在端口被占时自己 +1 漂到
-  // 8889，而后端 CORS 白名单、oauth2 回跳地址、桌面端 dev 脚本都是写死 8888 的 ——
-  // 漂走之后表现是「页面能开，但所有接口 CORS 失败」，比直接起不来难查得多。
+  // 端口默认 8888。`strictPort` 是关键：不写它 Vite 会在端口被占时自己 +1 漂到
+  // 8889，而 oauth2 回跳地址、桌面端 dev 脚本都是写死 8888 的 —— 漂走之后表现是
+  // 「页面能开但回跳不对」，比直接起不来难查得多。
   //
-  // `E2E_WEB_PORT` 是唯一的例外口子：E2E 起的是完全隔离的第二个实例（连 fba_test，
-  // 不是 fba），不设置这个变量时行为和以前完全一样，还是 8888。
+  // `E2E_WEB_PORT` 是 E2E 隔离实例的口子（连 fba_test，不是 fba），优先级最高；
+  // `DEV_WEB_PORT` 由 `npm run start` 在 8888 被占用时注入，同时脚本会把新端口
+  // 同步给后端的 CORS_ALLOWED_ORIGINS，所以这里 strictPort 仍然是安全的。
+  // 两者都不设置时行为和以前完全一样，还是 8888。
   server: {
     // Playwright 的 E2E webServer 用 127.0.0.1 探活；macOS 上 Vite 默认可能只绑定 ::1。
     host: "127.0.0.1",
-    port: Number(process.env.E2E_WEB_PORT) || 8888,
+    port: Number(process.env.E2E_WEB_PORT) || Number(process.env.DEV_WEB_PORT) || 8888,
     strictPort: true,
     proxy: {
       // 富文本正文里的内联图走这里。后端把它挂成静态资源

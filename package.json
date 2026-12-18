@@ -3,6 +3,7 @@
   "version": "1.2.0",
   "private": true,
   "scripts": {
+    "start": "node scripts/dev-start.mjs",
     "dev": "turbo dev --filter=!@admin/desktop",
     "desktop:dev": "pnpm --filter @admin/desktop dev",
     "mobile:dev": "pnpm --filter @admin/mobile start",

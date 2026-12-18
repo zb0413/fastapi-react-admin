@@ -15,6 +15,8 @@ dist-ssr
 
 # env files (can opt-in for committing if needed)
 .env*
+# `npm run start` 的模板要提交；运行时生成的 .env.dev（含端口与 admin 密码）继续忽略
+!.env.dev.example
 # 但 .env.example 要提交：它既是 `fba init` 消费的模板，
 # 也是「需要配哪些变量」的唯一清单，不带上别人 clone 下来无从下手
 !apps/api/backend/.env.example

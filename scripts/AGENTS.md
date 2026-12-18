@@ -5,6 +5,7 @@
 > `CLAUDE.md` 里有一份；**新增结论请追加到离代码最近的那一份**。
 
 ```
+dev-start.mjs        `pnpm start` —— 一键起 compose 基础设施 + web + api：env / 端口避让 / 依赖 / 初始化 / 打印凭据
 ctx-check.mjs        `pnpm ctx:check` —— 核对工程文档里的断言还成不成立
 arch-check.mjs       `pnpm arch:check` —— 依赖箭头 / 多页签纪律 / 组件孤儿 / registry
 gen-ui-registry.mjs  `pnpm ui:registry` —— 从源码 import 生成 packages/ui/registry.json

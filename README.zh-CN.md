@@ -159,6 +159,14 @@ Expo App 的范围是**手机上真正要办的事**（[#224](https://github.com
 需要 Node ≥ 22.13、Python ≥ 3.11、[uv](https://docs.astral.sh/uv/) 和 Docker。
 
 ```bash
+npm run start        # 一键：基础设施 + 依赖 + 初始化 + Web + API，结束后打印 URL 和 admin 密码
+```
+
+`npm run start` 会生成根目录 `.env.dev`（gitignore）作为端口与凭据的唯一真相源；8888 / 8088 / 5432 / 6380 被占用时自动顺延并写回该文件，同时同步前端 API 地址和后端 CORS 白名单。首次启动生成随机 admin 密码写入 `.env.dev` 并打印在终端，后续复用。它只起 Web 和 API（不含 worker / desktop）。本地 OAuth2 回跳和桌面端 dev 脚本仍写死 8888，本次不改。
+
+想自己控制每一步（比如换数据库、跑 worker），用原来的分步方式：
+
+```bash
 docker compose -f docker-compose.dev.yml up -d          # PostgreSQL + Redis
 pnpm install:all                                        # 前后端依赖
 cp apps/api/backend/.env.example apps/api/backend/.env  # 默认配置已对齐上面的容器
